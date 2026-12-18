@@ -7,6 +7,58 @@
             <button type="button">Blog/Updates</button>
             </div>
             <div class="content">
+                <h>#7 The Colonists | 12/17/2026</h>
+                <p>
+                    Whoops! No updates for over a month??? Just ignore that and let's talk about the colonists in the game!
+                    It should come as no surprise that they are the backbone of your colony. Colonists are responsible for resource gathering,
+                    building, and defense. So let's take a deeper dive into how they work!
+                </p>
+                <bold class="bold">The Job System</bold>
+                <p>
+                    In order to get colonists to actually DO stuff, they need to be explicitly told what to do and when to do it. They are pretty
+                    stupid on their own, so they need you to guide them. Your colony has a dedicated list of jobs that are currently available to do,
+                    and jobs are added to that list when you create a new task (Build something, harvest something, etc.). Assigning the jobs works off
+                    a "bidding" system, where every colonist is assigned a score on how capable they are of completing the job. The colonist with the 
+                    highest score will be assigned the job. Every job also has an assigned "priority" score attached to it. The purpose of the score
+                    is to allow colonists to execute higher priority jobs over lower ones (value retreating from danger over chopping down a tree, for example).
+                    The job system is worth its own post, so this is a general overview of how it works.
+                </p>
+                <bold class="bold">Skills</bold>
+                <p>
+                    Working in conjunction with the job assignment system are various colonist skills. Skills include woodcutting, mining, carpentry, masonry, building,
+                    farming, gunsmithing, and melee/ranged combat. Every colonist is guaranteed to be good at at least one skill, but could be good at several. These
+                    skills are utilized in the job assignement system to give colonists jobs they are very skilled at.
+                </p>
+                <bold class="bold">Needs/Mood</bold>
+                <p>
+                    I am not going to lie, this has been the trickiest part of making this game so far. There is so much to consider when determining how quickly
+                    needs build up, figuring out thresholds that determine overall mood, and balancing it all. How quickly should hunger deplete? How much nutrition
+                    should an apple (or any food item) give? At what threshold are they considered "hungry"? What about "starving"? How much should that affect their happiness?
+                    It's this sort of balancing act that's very tricky to get just right. I understand that it doesn't need to be realistic, but it needs to not
+                    feel unfair at all.
+                </p>
+                <p>
+                    As for the stuff that's currently implemented in the game, here's a breakdown of how it works: This ties in heavily with the ECS system I talked about in Blog #3,
+                    where I can attach a generic "Hungry" tag, or a generic "Tiredness" tag to anything I want. Each tag has values stored in it, such as a "tiredness"
+                    value, or a "hunger" value that gets updated as time goes on. Tags also attempt to give colonists jobs. They calculate the priority of their respective
+                    jobs and attempt to give them to the colonist. If the priority is high enough, colonists will drop everything and do that job instead (like eating food, going to sleep,
+                    running from zombies, etc.).
+                </p>
+                <p>
+                    Colonists also have a "happiness" value that determines how happy they are (who would've guessed?). Various events create "thoughts" for colonists
+                    that determine how it affects their happiness. A thought has a few values attached to it: A modifier value that determines how much their happiness 
+                    is affected, and a timer value that determines how long that modifier is in effect. There are a lot of things that affect a colonists mood, such 
+                    as socializing vs. being lonely, eating food vs. starving, sitting near a campfire vs. being in the dark, getting a good nights sleep vs. not sleeping well,
+                    getting injured, witnessing a death, and others. Happiness ultimately determines their willingness to work and how efficient they are at working. A colonist
+                    who is happy will get work done faster, but another colonist who's sad may never pick up any jobs.
+                </p>
+                <p>
+                    So you, the player, will be challenged with not only keeping them alive, but making sure they stay sane. You wouldn't want any of them to reach
+                    their breaking point...
+                </p>
+                <span class="signature">-ChipoFling ☺︎</span>
+            </div>
+            <div class="content">
                 <h>#6 The Colony | 11/06/2026</h>
                 <p>
                     It's been a minute! I've been spending some time cleaning up code and figuring out how to implement various
@@ -24,7 +76,7 @@
                     Colonies, by default, will have a border surrounding the center. This border will determine the area that the player can build
                     in. Harvesting resources outside the border will be possible, but it will have a restricted range (It's 100 tiles out right now,
                     but that is subject to change). Players can expand their border by building structures close to the border, which will naturally
-                    expand it. The border mainly exists for performance reasons, but it also helps to keep player colonies more contained and manageable. The border will also be a visual representation of the colony's influence in the world.
+                    expand it. The border mainly exists for performance reasons, but it also helps to keep player colonies more contained and manageable.
                 </p>
                 <bold class="bold">Food</bold>
                 <p>
@@ -33,7 +85,6 @@
                     in this game (at least not yet), so players will heavily rely on plants for food. I'll maybe add fishing into the first version to
                     help offset this. Players will be required to find seeds and plant them to grow food. Grown products can usually be eaten right away, but
                     players can also cook them into more filling meals.
-                </p>
                 </p>
                 <bold class="bold">Rooms</bold>
                 <p>
